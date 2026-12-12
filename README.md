@@ -24,8 +24,9 @@
 
 ## Run Locally
 
-Since `SUBDECK` uses relative paths and requires no build step, you can serve it from `/home/Saad/Storage/loop-station` using any static server:
+Since `SUBDECK` uses relative paths and requires no build step, you can serve the project folder using any static server:
 
 ```bash
-cd /home/Saad/Storage/loop-station
+git clone [https://github.com/Saaddotcom/subdeck.git](https://github.com/Saaddotcom/subdeck.git)
+cd subdeck
 python3 -m http.server 8080
