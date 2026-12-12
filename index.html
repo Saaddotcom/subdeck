@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SUBDECK // 8-VOICE GROOVEBOX & LIVE LOOP STATION</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Audio Unlock Banner -->
+    <div id="unlockBanner" class="unlock-banner" title="Click anywhere to unlock audio engine">
+      <span>⚡ ENGINE STANDBY — CLICK HERE OR PRESS ANY KEY (1-8, SPACE) TO ACTIVATE HARDWARE</span>
+      <kbd>ACTIVATE</kbd>
+    </div>
+
+    <!-- Top Hardware Header & Theme Switcher -->
+    <header id="headerChassis" class="header-chassis interactive-rack">
+      <div class="brand-section">
+        <span class="brand-badge">SUBDECK</span>
+        <div>
+          <h1 class="brand-title">SUBDECK // 8-VOICE GROOVEBOX</h1>
+          <p class="brand-sub">HYBRID SYNTHESIS DECK // CRAFTED BY <a href="https://github.com/Saaddotcom" target="_blank" rel="noopener noreferrer" class="author-link">SAAD</a></p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div id="audioBadge" class="audio-badge" title="Web Audio Status">
+          <span class="led"></span>
+          <span id="audioStatusText">AUDIO STANDBY</span>
+        </div>
+
+        <!-- Master WAV Audio Recorder Button -->
+        <button id="recWavBtn" class="btn-rec" title="Record master audio output and download real .WAV file">
+          <span class="rec-dot"></span>
+          <span id="recWavLabel">REC WAV</span>
+        </button>
+
+        <button id="shareBtn" class="btn-share" title="Copy pattern URL or JSON to clipboard">
+          <span>SHARE / EXPORT</span>
+        </button>
+
+        <!-- Reactive GitHub Link -->
+        <a href="https://github.com/Saaddotcom" target="_blank" rel="noopener noreferrer" class="btn-github" title="View Saad's GitHub (@Saaddotcom)">
+          <svg class="github-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          <span>GITHUB</span>
+        </a>
+
+        <div class="theme-selector" title="Switch Hardware Theme">
+          <button class="theme-btn active" data-theme="riso">RISO</button>
+          <button class="theme-btn" data-theme="concrete">CONCRETE</button>
+          <button class="theme-btn" data-theme="bunker">BUNKER</button>
+          <button class="theme-btn" data-theme="tokyo">TOKYO NIGHT</button>
+          <button class="theme-btn" data-theme="material">MATERIAL YOU</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dedicated Fixed-Height Telemetry Status Strip (Detached from Header) -->
+    <div id="telemetryStrip" class="telemetry-chassis interactive-rack">
+      <div class="telemetry-bar-inner">
+        <span class="telemetry-pill">SYSTEM BUS</span>
+        <span id="telemetryReadout" class="telemetry-value">READY // SUBDECK HARDWARE GROOVEBOX INITIALIZED</span>
+      </div>
+      <div class="telemetry-right">
+        <span class="telemetry-mini-pill">AUDIO 44.1kHz</span>
+        <span class="telemetry-mini-pill">16-BIT STEREO</span>
+      </div>
+    </div>
+
+    <!-- Master Console Row: Visualizer, Transport, and Master Sound Shaping -->
+    <section class="console-row">
+      
+      <!-- Panel 1: Master Visualizer Display with Interactive Crosshair & Scrubbing -->
+      <div id="panelMonitor" class="panel-card interactive-rack">
+        <div class="panel-header">
+          <span class="panel-title">MONITOR // ANALYSER</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button id="crtToggleBtn" class="btn-toggle-pill active" title="Toggle CRT Glass Tube & Scanlines Phosphor Screen">
+              <span class="pill-dot"></span>
+              <span>CRT: ON</span>
+            </button>
+            <button id="asciiToggleBtn" class="btn-toggle-pill" title="Toggle Audio-Reactive ASCII Holographic Scope">
+              <span class="pill-dot"></span>
+              <span>ASCII: OFF</span>
+            </button>
+            <button id="asciiTintBtn" class="btn-toggle-pill" title="Toggle ASCII / Phosphor Scope Tint: Matrix Green / Amber Gold" style="display:none;">
+              <span>TINT: GREEN</span>
+            </button>
+            <span id="monitorTelemetry" class="panel-tag">512-PT FFT</span>
+          </div>
+        </div>
+        <div class="visualizer-wrapper crt-tube-active" id="visualizerWrapper" title="Hover for live Hz/dB crosshair; click or drag horizontally to ping harmonics">
+          <canvas id="visualizerCanvas" class="visualizer-canvas"></canvas>
+          <div class="crt-scanlines"></div>
+          <div class="crt-glass-glare"></div>
+          <div id="canvasCrosshairX" class="canvas-crosshair crosshair-x"></div>
+          <div id="canvasCrosshairY" class="canvas-crosshair crosshair-y"></div>
+          <div id="canvasHoverBadge" class="canvas-hover-badge">-- Hz // -- dB</div>
+          <div class="visualizer-overlay">INTERACTIVE CRT SCOPE</div>
+        </div>
+        <div class="slider-unit" id="unitMasterVol">
+          <label for="masterVol">
+            <span>MASTER GAIN</span>
+            <span id="masterVolVal">85%</span>
+          </label>
+          <div class="slider-track-wrap">
+            <input type="range" id="masterVol" class="hardware-slider" min="0" max="1.2" step="0.01" value="0.85">
+            <span class="slider-hover-callout" id="calloutMasterVol">85%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Live Transport & Jam Presets -->
+      <div id="panelTransport" class="panel-card interactive-rack">
+        <div class="panel-header">
+          <span class="panel-title">TRANSPORT & GROOVE CLOCK</span>
+          <span class="panel-tag">MICRO-TIMED</span>
+        </div>
+
+        <div class="transport-group">
+          <button id="playBtn" class="btn-transport primary">▶ PLAY</button>
+          <button id="stopBtn" class="btn-transport">■ STOP</button>
+          
+          <div class="bpm-control-box" id="unitBpm">
+            <span class="panel-title" style="margin:0;">BPM</span>
+            <span id="bpmDisplay" class="bpm-display">124</span>
+            <div class="slider-track-wrap" style="width:80px;">
+              <input type="range" id="bpmSlider" class="bpm-slider hardware-slider" min="75" max="160" value="124" step="1">
+              <span class="slider-hover-callout" id="calloutBpm">124 BPM</span>
+            </div>
+          </div>
+
+          <button id="tapBtn" class="btn-transport btn-tap" title="Tap repeatedly to set tempo">TAP TEMPO</button>
+        </div>
+
+        <!-- Groove Settings: Swing & Scale/Root Lock -->
+        <div class="groove-meta-row">
+          <div class="groove-unit" id="unitSwing">
+            <span style="font-weight:800; color:var(--c-label);">SWING</span>
+            <div class="slider-track-wrap" style="width:65px;">
+              <input type="range" id="swingSlider" class="hardware-slider" min="50" max="75" value="50" step="1">
+              <span class="slider-hover-callout" id="calloutSwing">50%</span>
+            </div>
+            <span id="swingVal" style="font-weight:800; min-width:28px;">50%</span>
+          </div>
+
+          <div class="groove-unit">
+            <span style="font-weight:800; color:var(--c-label);">ROOT</span>
+            <select id="rootSelect" class="hardware-select">
+              <option value="C">C</option>
+              <option value="D" selected>D</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+              <option value="G">G</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+          </div>
+
+          <div class="groove-unit">
+            <span style="font-weight:800; color:var(--c-label);">SCALE</span>
+            <select id="scaleSelect" class="hardware-select">
+              <option value="minor" selected>MINOR</option>
+              <option value="dorian">DORIAN</option>
+              <option value="phrygian">PHRYGIAN</option>
+              <option value="blues">BLUES</option>
+              <option value="hirajoshi">HIRAJOSHI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-header" style="margin-top: 2px;">
+          <span class="panel-title">PRESETS (INSTANT GROOVE)</span>
+          <span class="panel-tag">FACTORY & GENRES</span>
+        </div>
+
+        <div class="presets-strip">
+          <button class="preset-chip active" data-preset="house">HOUSE</button>
+          <button class="preset-chip" data-preset="breakbeat">BREAKBEAT</button>
+          <button class="preset-chip" data-preset="dub">DUB</button>
+          <button class="preset-chip" data-preset="minimal">MINIMAL</button>
+        </div>
+      </div>
+
+      <!-- Panel 3: DJ Performance Drop / Tension Controls -->
+      <div id="panelDJRack" class="panel-card interactive-rack">
+        <div class="panel-header">
+          <span class="panel-title">DJ MASTER FX & DROP RACK</span>
+          <span class="panel-tag">SWEETENER</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="slider-unit" id="unitDJSweep">
+            <label for="djSweep">
+              <span>DJ SWEEP (LP/HP)</span>
+              <span id="djSweepVal">BYPASS</span>
+            </label>
+            <div class="slider-track-wrap">
+              <input type="range" id="djSweep" class="hardware-slider" min="-1" max="1" step="0.02" value="0" title="Double click to snap to neutral bypass">
+              <span class="slider-hover-callout" id="calloutDJSweep">BYPASS</span>
+            </div>
+          </div>
+
+          <div class="slider-unit" id="unitDelaySend">
+            <label for="delaySend">
+              <span>DUB ECHO SEND</span>
+              <span id="delaySendVal">25%</span>
+            </label>
+            <div class="slider-track-wrap">
+              <input type="range" id="delaySend" class="hardware-slider" min="0" max="0.8" step="0.01" value="0.25">
+              <span class="slider-hover-callout" id="calloutDelaySend">25%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Crowd Drop & Roll Triggers -->
+        <div class="hype-fx-row">
+          <button id="roll8Btn" class="btn-fx-hype" title="Hold or click for 1/8 Beat Roll">1/8 ROLL</button>
+          <button id="roll16Btn" class="btn-fx-hype" title="Hold or click for 1/16 Beat Stutter">1/16 ROLL</button>
+          <button id="roll32Btn" class="btn-fx-hype" title="Hold or click for 1/32 Buzz Roll">1/32 ROLL</button>
+          <button id="tapeStopBtn" class="btn-fx-hype btn-tape-stop" title="Trigger turntable tape stop drop">▼ TAPE STOP</button>
+        </div>
+
+        <div style="font-size: 9.5px; color: var(--c-label); margin-top: auto; padding-top: 2px; border-top: 1px dashed var(--border-color);">
+          PROTIP: Sweep LP before drops, hit 1/16 Roll for builds, tap Tape Stop for drops.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Quick Performance Pads Strip with 3D Tilt, Proximity Glow & Hover Audition -->
+    <section id="panelPadsRack" class="panel-card interactive-rack" style="padding: 10px 12px;">
+      <div class="panel-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="panel-title">LIVE PERFORMANCE PADS // FINGER DRUMMING</span>
+          <button id="hoverAuditionBtn" class="btn-toggle-pill" title="Toggle Hover Audition: glide cursor across pads to trigger drum rolls">
+            <span class="pill-dot"></span>
+            <span>HOVER AUDITION: OFF</span>
+          </button>
+        </div>
+        <span class="panel-tag">VELOCITY + 3D TILT</span>
+      </div>
+      <div id="performancePads" class="performance-pads-grid">
+        <!-- Rendered dynamically by app.js with 3D perspective tracking -->
+      </div>
+    </section>
+
+    <!-- 16-Step Sequencer Matrix Grid (STRICTLY ISOLATED FROM HOVER TRANSFORMS) -->
+    <main id="patternMatrix" class="sequencer-container">
+      <div class="sequencer-header-bar">
+        <div class="matrix-title-group">
+          <span style="font-size: 12px; font-weight: 800; color: var(--c-ink);">PATTERN MATRIX</span>
+          
+          <!-- Pattern Banks (A, B, C, D) -->
+          <div class="bank-selector" title="Switch Pattern Bank / Scene">
+            <span class="bank-label">BANK</span>
+            <button class="btn-bank active" data-bank="0">A</button>
+            <button class="btn-bank" data-bank="1">B</button>
+            <button class="btn-bank" data-bank="2">C</button>
+            <button class="btn-bank" data-bank="3">D</button>
+          </div>
+
+          <!-- Step Length / Polyrhythm -->
+          <div class="groove-unit" title="Change pattern length for polyrhythms">
+            <span style="font-weight:800; color:var(--c-label);">STEPS</span>
+            <select id="stepLengthSelect" class="hardware-select">
+              <option value="16" selected>16</option>
+              <option value="12">12 (3/4)</option>
+              <option value="8">8 (Half)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sequencer-controls">
+          <button id="randomizeBtn" class="btn-seq accent" title="Generate crowd-ready beat variations">⚡ JAM / RANDOMIZE</button>
+          <button id="clearBtn" class="btn-seq" title="Clear all steps in current bank">CLEAR BANK</button>
+        </div>
+      </div>
+
+      <!-- Step Timeline indicator -->
+      <div id="stepsTimeline" class="steps-timeline">
+        <!-- Step numbers 01 to 16 rendered by app.js -->
+      </div>
+
+      <!-- 8-Voice Tracks Grid -->
+      <div id="tracksContainer" class="sequencer-tracks">
+        <!-- 8 Track rows with Mute/Solo & 16 steps rendered by app.js -->
+      </div>
+    </main>
+
+    <!-- Footer Guide & Keyboard Controls Bar -->
+    <footer class="footer-strip">
+      <div class="keybind-hints">
+        <span class="key-tag"><kbd>SPACE</kbd> Play / Pause</span>
+        <span class="key-tag"><kbd>1</kbd>–<kbd>8</kbd> or <kbd>Q</kbd>–<kbd>F</kbd> Trigger Live Pads</span>
+        <span class="key-tag"><kbd>DRAG</kbd> Paint Steps</span>
+        <span class="key-tag"><kbd>ALT+CLICK</kbd> Accent Step</span>
+        <span class="key-tag"><kbd>REC WAV</kbd> Master Audio Record</span>
+      </div>
+      <div style="font-size: 9.5px; letter-spacing: 0.5px; display:flex; align-items:center; gap:10px;">
+        <span>SUBDECK // 100% PURE WEB AUDIO SYNTHESIS</span>
+        <span>•</span>
+        <span>DEVELOPED BY <a href="https://github.com/Saaddotcom" target="_blank" rel="noopener noreferrer" style="color:var(--c-signal); text-decoration:none; font-weight:800;">SAAD</a></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
