@@ -1,31 +1,15 @@
 # SUBDECK
 
-> Self-contained browser 8-voice groovebox, live loop station, and audio-reactive ASCII holographic scope — zero external audio assets, zero build step.
+![SUBDECK cover art showing an 8-Voice Groovebox & Live Loop Station running in the browser with 16-Bit Stereo .WAV recording](./SUBDECK.png)
 
-**Live Demo:** [subdeck-tau.vercel.app](https://subdeck-tau.vercel.app/)  
-**Author:** Saad ([github.com/Saaddotcom](https://github.com/Saaddotcom))
+A browser-based **8-voice groovebox & live loop station** with **16-bit stereo `.WAV` recording**, built with a custom audio engine (`engine.js`), interface logic (`app.js`), styling (`styles.css`), and entry markup (`index.html`).
 
----
-
-## What's Inside
-
-- **8-Voice Groovebox & Live Loop Station:** Runs natively in the browser via Web Audio with a detached `BUS` telemetry bar so top-bar controls never shift or resize, paired with a rock-solid 16-step sequencer matrix.
-- **Audio-Reactive ASCII / Holographic Scope:** Toggleable 60 FPS character-art display reacting live to audio transients and spectrum levels, switchable between **P1 Matrix Green** and **VT220 Amber Gold**.
-- **Five Console Themes:**
-  - **Riso Night** — Dual-ink analogue console palette.
-  - **Raw Concrete & Signal** — High-contrast industrial utility finish.
-  - **Forest Bunker** — Deep olive field console with CRT highlights.
-  - **Tokyo Night** — Midnight indigo/violet surfaces with cyan and neon pink accents.
-  - **Material You** — Tonal hardware styling with noticeably rounded corners across containers, pads, controls, and pills.
-- **16-Bit Stereo `.WAV` Recorder:** Capture and download `.WAV` masters straight from your session.
-
----
+## Live App
+- **Web App:** https://subdeck-tau.vercel.app/
 
 ## Run Locally
-
-SUBDECK uses relative paths and requires no build step or bundler. Clone the repository and serve it with any local static server:
+Start the local server from the `loop-station` directory using `serve.py`:
 
 ```bash
-git clone [https://github.com/Saaddotcom/subdeck.git](https://github.com/Saaddotcom/subdeck.git)
-cd subdeck
-python3 -m http.server 8080
+python3 serve.py
+
